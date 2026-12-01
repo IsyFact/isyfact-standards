@@ -9,6 +9,7 @@
 #### Bug Fixes
 - `IFS-5784` isAlive-File des LoadBalancers in embedded Tomcat integrieren
 - `IFS-5872`: [isy-security] Konfigurierbarkeit der OU pro Authentifizierung
+- `IFS-5986`: [isy-ueberwachung] Spring-Security-Matcher für Custom-Servlet explizit konfiguriert, um mehrdeutige Servlet-Zuordnung zu vermeiden (Spring MvcRequestMatcher)
 
 #### Interne Anpassungen
 - keine
