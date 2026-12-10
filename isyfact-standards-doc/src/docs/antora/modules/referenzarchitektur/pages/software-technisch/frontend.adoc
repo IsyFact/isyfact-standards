@@ -326,9 +326,78 @@ Für alle Frontends im Geltungsbereich dieser Referenzarchitektur, bei denen ein
 Bundler- bzw. Webpack-gebundene Federation-Mechanismen (insbesondere Module Federation) DÜRFEN hierfür nicht eingesetzt werden.
 ****
 
-== Technologie-Stack & Referenzbausteine
+[[_technologie_stack_referenzbausteine]]
+== Referenzbausteine
 
-NOTE: Abschnitt ist noch WIP
+Dieses Kapitel richtet sich an Projektteams, die vorhandene Bausteine und Werkzeuge der IsyFact für ihr Frontend nutzen möchten.
+Es beschreibt, für welche Aufgaben sie sich eignen und wie sie zusammenspielen.
+Die Frontend-Referenzarchitektur bleibt technologieoffen.
+
+=== Bedienkonzept und Baustein Angular
+
+Das *Bedienkonzept* gibt vor, wie IsyFact-Oberflächen gestaltet und bedient werden.
+Projektteams nutzen es beim Entwurf von Navigation und Formularen sowie bei der Prüfung der Barrierefreiheit.
+Anforderungen an den Seitenaufbau, die Zugänglichkeit und den Umgang mit Eingabefehlern stehen in der IsyFact-Online-Dokumentation unter *Bedienkonzept → Fenstertypen und Layout*, *Bedienkonzept → Barrierefreiheit* und *Bedienkonzept → Eingabehilfen und Fehlermeldungen*.
+
+Der *Baustein Angular* gehört zu den IsyFact-Erweiterungen und stellt eine Komponentenbibliothek für Angular-Anwendungen bereit.
+Bei einem Suchformular kann das Projektteam beispielsweise den *Form Wrapper* einbinden, um Feldbeschriftungen, Pflichtfeldkennzeichnungen und Validierungsmeldungen einheitlich darzustellen.
+Das Projektteam legt fest, welche Suchkriterien das Formular anbietet und welche Eingaben zulässig sind.
+Am fertigen Formular prüft es, ob sich die Felder per Tastatur bedienen lassen und die Meldungen verständlich sind.
+Projektteams, die andere Frameworks einsetzen, können die Anforderungen mit den Komponenten ihrer jeweiligen Anwendung umsetzen.
+Beispiele finden sich unter *Bedienkonzept → Referenzimplementierung*.
+
+=== IsyFact ESLint Rules und IsyFact Prettier Plugin
+
+Die *IsyFact ESLint Rules* unterstützen Projektteams dabei, Verstöße gegen Coderegeln und fehleranfällige Muster im TypeScript-Quellcode früh zu erkennen.
+Das *IsyFact Prettier Plugin* sorgt für eine einheitliche Formatierung.
+Bei einer Änderung am Suchformular kann das Projektteam beide Prüfungen im selben Pull Request automatisieren.
+
+Beide Werkzeuge lassen sich eigenständig in TypeScript-Projekte einbinden.
+Bei der Einrichtung des Angular-Bausteins können sie optional für den gemeinsamen Workspace mitkonfiguriert werden.
+So kann das Projektteam dieselben Regeln für Codeanalyse und Formatierung auf mehrere Anwendungen und Bibliotheken anwenden.
+
+=== IsyFact Portalstartseite
+
+Die *IsyFact Portalstartseite* ist eine eigenständige IsyFact-Erweiterung.
+Sie wird im Closed-Source-Bereich bereitgestellt.
+
+Für die Gestaltung eines gemeinsamen Einstiegs in mehrere Fachanwendungen beschreibt die IsyFact-Online-Dokumentation ein Bedienmuster unter *Bedienkonzept → Design Patterns → 1.1. Primäre Fenstertypen*.
+Das dort eingebundene Live-Beispiel veranschaulicht dieses Muster in der Angular-Demo.
+
+=== Repository-Struktur und Monorepos
+
+Fachlich zusammengehörige Frontend-Anwendungen und Bibliotheken *SOLLEN* in einem gemeinsamen Repository gepflegt werden, wenn sie regelmäßig gemeinsam weiterentwickelt werden.
+Ein Monorepo ermöglicht es dem Projektteam, Änderungen an einer gemeinsam genutzten Bibliothek und die erforderlichen Anpassungen in den betroffenen Anwendungen im selben Pull Request zu prüfen und gemeinsam zu testen.
+
+Bei einer einzelnen Frontend-Anwendung können Komponenten, die ausschließlich diese Anwendung nutzt, innerhalb der Anwendung gepflegt werden.
+Eine gemeinsame Bibliothek bietet sich an, sobald mehrere Anwendungen dieselben Komponenten nutzen und diese gemeinsam weiterentwickelt werden.
+
+==== Beispielhafte Umsetzung mit einem Angular-Workspace
+
+In diesem *fiktiven Beispiel* entwickelt ein Projektteam die Antragssuche und die Fallbearbeitung als zwei eigenständige Angular-Anwendungen.
+Beide verwenden eine gemeinsame Formularbibliothek, die den Form Wrapper aus dem Baustein Angular einbindet.
+So stellen die Anwendungen Feldbeschriftungen und Fehlermeldungen nach demselben Bedienmuster dar.
+Die fachlichen Regeln bleiben in der jeweiligen Anwendung.
+Ändert das Projektteam die Darstellung von Fehlermeldungen, kann es die Bibliothek und die betroffenen Formulare gemeinsam anpassen und testen.
+
+Ein Angular-CLI-Workspace kann die beiden Anwendungen und die Formularbibliothek als drei Projekte führen.
+Die Anwendungen binden die Bibliothek ein.
+Die Bibliothek bleibt von den Anwendungen unabhängig.
+Der Workspace kann eine gemeinsame Konfiguration für die IsyFact ESLint Rules und das IsyFact Prettier Plugin verwenden.
+Bei einem Pull Request kann die CI-Pipeline die Formatierung und die Coderegeln prüfen sowie die Bibliothek und beide Anwendungen testen und bauen.
+Die Anwendungen können getrennt ausgeliefert werden.
+
+Die Angular-Widget-Bibliothek und ihre Demo zeigen einen vergleichbaren Zuschnitt.
+Sie liegen in einem gemeinsamen Workspace und haben eigene Build- und Testaufgaben.
+
+Wenn das gemeinsame Repository mehr Anwendungen und Bibliotheken umfasst und dadurch die Prüfungen länger dauern oder Abhängigkeiten schwerer zu überblicken sind, kann das Projektteam ein Werkzeug wie *Nx* einsetzen.
+Damit kann es bei einer Änderung gezielt die betroffenen Anwendungen und Bibliotheken prüfen und automatisiert kontrollieren, ob deren Abhängigkeiten den vereinbarten Regeln entsprechen.
+
+==== Begründete Abweichungen
+
+Getrennte Repositories kommen in Betracht, wenn der Zugriff auf den Quellcode getrennt werden muss oder wenn Anwendungen dauerhaft eigenständig gepflegt werden und gemeinsame Änderungen selten sind.
+Das Projektteam *MUSS* den abweichenden Zuschnitt begründen und dokumentieren.
+Nutzen die Anwendungen weiterhin eine gemeinsame Bibliothek, hält das Projektteam auch fest, wie deren Versionen bereitgestellt und von den Anwendungen übernommen werden.
 
 == Security & Compliance
 
