@@ -22,11 +22,10 @@ public class LoadbalancerSecurityConfiguration {
 
     /**
      * Filter to always allow access to "/Loadbalancer" Endpoint.
-     * <p>The {@code @Order(99)} annotation applies the SecurityFilterChain before Beans without
+     * <p>The {@code @Order(20)} annotation applies the SecurityFilterChain before Beans without
      * an @Order annotation.
      *
      * @param http {@link HttpSecurity}
-     *
      * @return {@link SecurityFilterChain}
      * @throws Exception if an error occurred when building the Object
      */
@@ -36,7 +35,7 @@ public class LoadbalancerSecurityConfiguration {
         http
                 .securityMatcher(PathPatternRequestMatcher.withDefaults().matcher(LOADBALANCER_SERVLET_PATH))
                 .authorizeHttpRequests(requests -> requests
-                                .requestMatchers(LOADBALANCER_SERVLET_PATH).permitAll())
+                        .anyRequest().permitAll())
                 .sessionManagement(sessionConfig ->
                         sessionConfig.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
         return http.build();
