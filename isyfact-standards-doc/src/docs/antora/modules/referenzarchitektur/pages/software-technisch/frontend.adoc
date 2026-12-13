@@ -335,22 +335,26 @@ Die Frontend-Referenzarchitektur bleibt technologieoffen.
 
 === Bedienkonzept und Baustein Angular
 
-Das *Bedienkonzept* gibt vor, wie IsyFact-Oberflächen gestaltet und bedient werden.
-Projektteams nutzen es beim Entwurf von Navigation und Formularen sowie bei der Prüfung der Barrierefreiheit.
-Anforderungen an den Seitenaufbau, die Zugänglichkeit und den Umgang mit Eingabefehlern stehen in der IsyFact-Online-Dokumentation unter *Bedienkonzept → Fenstertypen und Layout*, *Bedienkonzept → Barrierefreiheit* und *Bedienkonzept → Eingabehilfen und Fehlermeldungen*.
+Das *Bedienkonzept* beschreibt die Anforderungen an Gestaltung, Bedienung und Barrierefreiheit von IsyFact-Oberflächen.
+Der *Baustein Angular* gehört zu den IsyFact-Erweiterungen und unterstützt Projektteams dabei, diese Anforderungen in Angular-Anwendungen umzusetzen.
+Dafür stellt er wiederverwendbare Komponenten für typische Bedienmuster bereit.
+Projektteams mit anderen Frameworks können dieselben Anforderungen mit den Komponenten ihrer jeweiligen Anwendung umsetzen.
 
-Der *Baustein Angular* gehört zu den IsyFact-Erweiterungen und stellt eine Komponentenbibliothek für Angular-Anwendungen bereit.
-Bei einem Suchformular kann das Projektteam beispielsweise den *Form Wrapper* einbinden, um Feldbeschriftungen, Pflichtfeldkennzeichnungen und Validierungsmeldungen einheitlich darzustellen.
-Das Projektteam legt fest, welche Suchkriterien das Formular anbietet und welche Eingaben zulässig sind.
-Am fertigen Formular prüft es, ob sich die Felder per Tastatur bedienen lassen und die Meldungen verständlich sind.
-Projektteams, die andere Frameworks einsetzen, können die Anforderungen mit den Komponenten ihrer jeweiligen Anwendung umsetzen.
+Anforderungen an den Seitenaufbau, die Zugänglichkeit und den Umgang mit Eingabefehlern stehen in der IsyFact-Online-Dokumentation unter *Bedienkonzept → Fenstertypen und Layout*, *Bedienkonzept → Barrierefreiheit* und *Bedienkonzept → Eingabehilfen und Fehlermeldungen*.
 Beispiele finden sich unter *Bedienkonzept → Referenzimplementierung*.
+
+.Beispiel „Suchformular“
+====
+Ein Projektteam bindet den *Form Wrapper* ein, um Feldbeschriftungen, Pflichtfeldhinweise und Fehlermeldungen einheitlich darzustellen.
+Welche Suchkriterien das Formular anbietet und welche Eingaben zulässig sind, legt das Projektteam fest.
+Am fertigen Formular prüft es die Tastaturbedienung und die Verständlichkeit der Meldungen.
+====
 
 === IsyFact ESLint Rules und IsyFact Prettier Plugin
 
 Die *IsyFact ESLint Rules* unterstützen Projektteams dabei, Verstöße gegen Coderegeln und fehleranfällige Muster im TypeScript-Quellcode früh zu erkennen.
 Das *IsyFact Prettier Plugin* sorgt für eine einheitliche Formatierung.
-Bei einer Änderung am Suchformular kann das Projektteam beide Prüfungen im selben Pull Request automatisieren.
+Das Projektteam kann die Codeanalyse und die Formatierungsprüfung für denselben Pull Request automatisieren.
 
 Beide Werkzeuge lassen sich eigenständig in TypeScript-Projekte einbinden.
 Bei der Einrichtung des Angular-Bausteins können sie optional für den gemeinsamen Workspace mitkonfiguriert werden.
@@ -358,11 +362,7 @@ So kann das Projektteam dieselben Regeln für Codeanalyse und Formatierung auf m
 
 === IsyFact Portalstartseite
 
-Die *IsyFact Portalstartseite* ist eine eigenständige IsyFact-Erweiterung.
-Sie wird im Closed-Source-Bereich bereitgestellt.
-
-Für die Gestaltung eines gemeinsamen Einstiegs in mehrere Fachanwendungen beschreibt die IsyFact-Online-Dokumentation ein Bedienmuster unter *Bedienkonzept → Design Patterns → 1.1. Primäre Fenstertypen*.
-Das dort eingebundene Live-Beispiel veranschaulicht dieses Muster in der Angular-Demo.
+Die *IsyFact Portalstartseite* ist eine eigenständige IsyFact-Erweiterung im Closed-Source-Bereich, für deren Nutzung eine entsprechende Berechtigung erforderlich ist.
 
 === Repository-Struktur und Monorepos
 
