@@ -363,6 +363,7 @@ So kann das Projektteam dieselben Regeln für Codeanalyse und Formatierung auf m
 === IsyFact Portalstartseite
 
 Die *IsyFact Portalstartseite* ist eine eigenständige IsyFact-Erweiterung im Closed-Source-Bereich, für deren Nutzung eine entsprechende Berechtigung erforderlich ist.
+Der Baustein bietet Anwenderinnen und Anwendern eines Portals eine einheitliche Oberfläche, über die sie alle angebundenen Anwendungssysteme aufrufen können.
 
 === Repository-Struktur und Monorepos
 
