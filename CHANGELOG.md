@@ -1,5 +1,7 @@
 # 5.2.0
-### FEATURES
+
+## Umgesetzte Tickets
+### Features
 - `IFS-4986`: [isyfact-standards-doc] Kapitel "Referenzbausteine" der Referenzarchitektur Frontend mit Einsatzszenarien, Zusammenspiel der IsyFact-Bausteine und Monorepo-Vorgabe ergänzt
 - `IFS-5917`: [isyfact-standards-doc] Bestehende Sicherheitsprinzipien als durchgängiges Zero-Trust-Vertrauensmodell beschrieben
 - `IFS-4989`: [isyfact-standards-doc] Kapitel "Betrieb & Deployment von Frontends" der Referenzarchitektur Frontend mit Zielumgebungen Container-Plattform (CaaS) und klassischer Serverbetrieb, Auslieferungsprozess sowie Exkurs CDN erstellt
@@ -9,14 +11,10 @@
 - `IFS-5308`: [CI] Maven-Build und Dokumentations-Build mit Pfadfilter getrennt: reine Dokumentationsänderungen ( inkl. .md Dateien) lösen keinen Maven-Build mehr aus, der Dokumentations-Build läuft nur bei Änderungen in `isyfact-standards-doc`
 
 ### BUG FIXES
-- 
+- keine
 
 ### BREAKING CHANGES
-- 
-
-### Umgesetzte Tickets
-#### Features
-- 
+- keine 
 
 ### DEPENDENCY UPGRADES
 - Update org.jsoup:jsoup von Version 1.22.2 auf 1.24.1
