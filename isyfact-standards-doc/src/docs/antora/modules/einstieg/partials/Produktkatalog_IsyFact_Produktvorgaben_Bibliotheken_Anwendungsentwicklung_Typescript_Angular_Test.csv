@@ -1,2 +1,3 @@
 Kategorie / Anwendungsbereich;Hersteller / Produkt;Version;Seit Release;Status;Lizenz;Erläuterung
+Test-Framework;https://vitest.dev/[Vitest];4.x;5.2.0;empfohlen;MIT License;Vitest ist eine Testbibliothek für Unit-Tests von JavaScript-/TypeScript-Anwendungen und wird für Unit-Tests im Frontend empfohlen.
 Testautomatisierung;https://playwright.dev/[playwright];1.x;5.0.0;empfohlen;Apache License 2.0;Playwright ist ein Tool zur automatisierten Steuerung von Browsern (z.B. Chromium, Firefox, WebKit) und wird vor allem für End-to-End-Tests von Webanwendungen genutzt. Damit lassen sich Nutzeraktionen wie Klicken, Tippen und Navigation zuverlässig nachstellen und prüfen.
